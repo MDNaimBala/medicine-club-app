@@ -1,0 +1,108 @@
+{
+  "projectId": "3939731397962331329",
+  "title": "Medicine Club Mobile App",
+  "deviceType": "MOBILE",
+  "Last Sync Time": "2026-12-05T17:14:00.000Z",
+  "screens": {
+    "e2fd429aae9545a09305971f74a7b82c": {
+      "id": "e2fd429aae9545a09305971f74a7b82c",
+      "label": "Sign In - Simple",
+      "sourceScreen": "projects/3939731397962331329/screens/e2fd429aae9545a09305971f74a7b82c",
+      "dimensions": { "width": 780, "height": 1768 },
+      "files": {
+        "html": ".stitch/designs/signin.html",
+        "screenshot": ".stitch/designs/signin.png"
+      }
+    },
+    "a541e0438598470d9b8fd5661df8001d": {
+      "id": "a541e0438598470d9b8fd5661df8001d",
+      "label": "Terms & Conditions - Tabbed Variant",
+      "sourceScreen": "projects/3939731397962331329/screens/a541e0438598470d9b8fd5661df8001d",
+      "dimensions": { "width": 780, "height": 1768 },
+      "files": {
+        "html": ".stitch/designs/terms.html",
+        "screenshot": ".stitch/designs/terms.png"
+      }
+    },
+    "6589b0a4c4984ade85cd7c6990ba1718": {
+      "id": "6589b0a4c4984ade85cd7c6990ba1718",
+      "label": "Home Dashboard",
+      "sourceScreen": "projects/3939731397962331329/screens/6589b0a4c4984ade85cd7c6990ba1718",
+      "dimensions": { "width": 780, "height": 2826 },
+      "files": {
+        "html": ".stitch/designs/home.html",
+        "screenshot": ".stitch/designs/home.png"
+      }
+    },
+    "4c3054ad020a40deb555266b763e78f5": {
+      "id": "4c3054ad020a40deb555266b763e78f5",
+      "label": "Blood Inventory - Simplified Actions",
+      "sourceScreen": "projects/3939731397962331329/screens/4c3054ad020a40deb555266b763e78f5",
+      "dimensions": { "width": 780, "height": 2180 },
+      "files": {
+        "html": ".stitch/designs/blood-inventory.html",
+        "screenshot": ".stitch/designs/blood-inventory.png"
+      }
+    },
+    "4d08436fd3d74fe99c11611ceb52f979": {
+      "id": "4d08436fd3d74fe99c11611ceb52f979",
+      "label": "Blood Inventory - Restricted View",
+      "sourceScreen": "projects/3939731397962331329/screens/4d08436fd3d74fe99c11611ceb52f979",
+      "dimensions": { "width": 780, "height": 2436 },
+      "files": {
+        "html": ".stitch/designs/blood-inventory-restricted.html",
+        "screenshot": ".stitch/designs/blood-inventory-restricted.png"
+      }
+    },
+    "96f28ea9d1d842f5a069461dce068020": {
+      "id": "96f28ea9d1d842f5a069461dce068020",
+      "label": "Add Blood Entry",
+      "sourceScreen": "projects/3939731397962331329/screens/96f28ea9d1d842f5a069461dce068020",
+      "dimensions": { "width": 780, "height": 1832 },
+      "files": {
+        "html": ".stitch/designs/add-blood.html",
+        "screenshot": ".stitch/designs/add-blood.png"
+      }
+    },
+    "6b55fb8125db48319b3469d30253c8f1": {
+      "id": "6b55fb8125db48319b3469d30253c8f1",
+      "label": "Request Blood Form",
+      "sourceScreen": "projects/3939731397962331329/screens/6b55fb8125db48319b3469d30253c8f1",
+      "dimensions": { "width": 780, "height": 1768 },
+      "files": {
+        "html": ".stitch/designs/request-blood.html",
+        "screenshot": ".stitch/designs/request-blood.png"
+      }
+    },
+    "5d473f7f82f9444790b36abeaab15e73": {
+      "id": "5d473f7f82f9444790b36abeaab15e73",
+      "label": "Blood Entry Approvals",
+      "sourceScreen": "projects/3939731397962331329/screens/5d473f7f82f9444790b36abeaab15e73",
+      "dimensions": { "width": 780, "height": 1768 },
+      "files": {
+        "html": ".stitch/designs/blood-approvals.html",
+        "screenshot": ".stitch/designs/blood-approvals.png"
+      }
+    },
+    "ed281ba5e0d44d8e9737c31e1decda5f": {
+      "id": "ed281ba5e0d44d8e9737c31e1decda5f",
+      "label": "Donor List",
+      "sourceScreen": "projects/3939731397962331329/screens/ed281ba5e0d44d8e9737c31e1decda5f",
+      "dimensions": { "width": 780, "height": 2812 },
+      "files": {
+        "html": ".stitch/designs/donors.html",
+        "screenshot": ".stitch/designs/donors.png"
+      }
+    },
+    "4ac4818e223546fb8979dfc094318aab": {
+      "id": "4ac4818e223546fb8979dfc094318aab",
+      "label": "Profile - with Pending Approvals",
+      "sourceScreen": "projects/3939731397962331329/screens/4ac4818e223546fb8979dfc094318aab",
+      "dimensions": { "width": 780, "height": 2844 },
+      "files": {
+        "html": ".stitch/designs/profile.html",
+        "screenshot": ".stitch/designs/profile.png"
+      }
+    }
+  }
+}

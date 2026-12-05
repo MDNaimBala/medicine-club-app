@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Medicine Club - Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#88ceff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#f9dcd9",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#00557a",
+                        "primary": "#a20513",
+                        "surface-dim": "#f0d4d0",
+                        "on-secondary-fixed": "#410004",
+                        "inverse-surface": "#3e2c2a",
+                        "on-surface": "#271816",
+                        "primary-container": "#c62828",
+                        "background": "#fff8f7",
+                        "inverse-on-surface": "#ffedea",
+                        "outline": "#8f706c",
+                        "on-surface-variant": "#5b403d",
+                        "secondary-fixed": "#ffdad7",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#600009",
+                        "on-primary-container": "#ffe0dd",
+                        "on-tertiary-fixed": "#001e2f",
+                        "secondary": "#b3272a",
+                        "outline-variant": "#e4beba",
+                        "secondary-fixed-dim": "#ffb3ae",
+                        "on-secondary-fixed-variant": "#910816",
+                        "surface-bright": "#fff8f7",
+                        "primary-fixed": "#ffdad6",
+                        "tertiary-container": "#006e9d",
+                        "on-background": "#271816",
+                        "surface-tint": "#b91d20",
+                        "surface-container-high": "#ffe2de",
+                        "secondary-container": "#fc5d59",
+                        "surface-container": "#ffe9e6",
+                        "on-primary-fixed": "#410003",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#fff0ef",
+                        "inverse-primary": "#ffb4ac",
+                        "tertiary-fixed": "#c8e6ff",
+                        "on-tertiary-container": "#d1eaff",
+                        "surface": "#fff8f7",
+                        "on-primary-fixed-variant": "#93000e",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-variant": "#f9dcd9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-bold": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff8f7;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface">
+<!-- TopAppBar -->
+
+<main class="pb-24 max-w-screen-xl mx-auto">
+<!-- Hero Greeting -->
+<section class="px-container-margin pt-lg pb-md pt-xl">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Welcome Back</p>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Hello, Medicinian</h2>
+</div>
+<div class="h-14 w-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container shadow-lg">
+<span class="material-symbols-outlined scale-125" data-icon="person" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">person</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="px-container-margin py-md grid grid-cols-4 gap-sm">
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-2xl bg-white shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex items-center justify-center text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</div>
+<span class="text-[10px] font-semibold text-center leading-tight">Add Blood</span>
+</div>
+<a href="{{DATA:SCREEN:SCREEN_55}}" class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-2xl bg-white shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex items-center justify-center text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="bloodtype">bloodtype</span>
+</div>
+<span class="text-[10px] font-semibold text-center leading-tight">Request</span>
+</a>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-2xl bg-white shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex items-center justify-center text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+</div>
+<span class="text-[10px] font-semibold text-center leading-tight">Find Donor</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-14 h-14 rounded-2xl bg-white shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex items-center justify-center text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+</div>
+<span class="text-[10px] font-semibold text-center leading-tight">Create Event</span>
+</div>
+</section>
+<!-- Emergency Highlight -->
+<section class="px-container-margin py-md">
+<div class="bg-primary-container rounded-xl p-md shadow-xl flex items-center gap-4 text-on-primary-container relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="warning">warning</span>
+</div>
+<div class="z-10 bg-white/20 p-3 rounded-full">
+<span class="material-symbols-outlined text-white" data-icon="emergency_share" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">emergency_share</span>
+</div>
+<div class="z-10 flex-1">
+<h3 class="font-headline-md text-headline-md text-white mb-1">Urgent Blood Needed</h3>
+<p class="text-body-md opacity-90 mb-3">O- Negative required at Central Hospital.</p>
+<button class="bg-white text-primary px-lg py-sm rounded-lg font-label-bold text-label-bold active:scale-95 transition-transform">Respond</button>
+</div>
+</div>
+</section>
+<!-- Blood Summary Grid -->
+<section class="px-container-margin py-md">
+<div class="flex items-center justify-between mb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">Inventory Status</h3>
+<span class="text-primary text-body-md font-medium">View All</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- A+ -->
+<div class="bg-white p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-primary/5">
+<span class="font-black text-primary text-2xl mb-1">A+</span>
+<span class="text-headline-lg font-headline-lg text-on-surface">12</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- B+ -->
+<div class="bg-white p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-primary/5">
+<span class="font-black text-primary text-2xl mb-1">B+</span>
+<span class="text-headline-lg font-headline-lg text-on-surface">08</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- O+ -->
+<div class="bg-white p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-primary/5">
+<span class="font-black text-primary text-2xl mb-1">O+</span>
+<span class="text-headline-lg font-headline-lg text-on-surface">24</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- AB+ -->
+<div class="bg-white p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-primary/5">
+<span class="font-black text-primary text-2xl mb-1">AB+</span>
+<span class="text-headline-lg font-headline-lg text-on-surface">05</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- A- -->
+<div class="bg-surface-container-low p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-error/20">
+<span class="font-black text-error text-2xl mb-1">A-</span>
+<span class="text-headline-lg font-headline-lg text-error">02</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- B- -->
+<div class="bg-white p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-primary/5">
+<span class="font-black text-primary text-2xl mb-1">B-</span>
+<span class="text-headline-lg font-headline-lg text-on-surface">04</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- O- -->
+<div class="bg-surface-container-low p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-error/20">
+<span class="font-black text-error text-2xl mb-1">O-</span>
+<span class="text-headline-lg font-headline-lg text-error">01</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+<!-- AB- -->
+<div class="bg-white p-md rounded-xl shadow-[0_4px_12px_rgba(33,33,33,0.05)] flex flex-col items-center border border-primary/5">
+<span class="font-black text-primary text-2xl mb-1">AB-</span>
+<span class="text-headline-lg font-headline-lg text-on-surface">03</span>
+<span class="text-label-sm text-on-surface-variant">Units</span>
+</div>
+</div>
+</section>
+<!-- Upcoming Events -->
+
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_12px_rgba(33,33,33,0.05)]">
+<a class="flex flex-col items-center justify-center bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-xl px-3 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: &quot;FILL&quot; 1;">home</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-red-600 dark:hover:text-red-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="bloodtype">bloodtype</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-wider mt-1">Blood</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-red-600 dark:hover:text-red-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-wider mt-1">Donors</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-red-600 dark:hover:text-red-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-wider mt-1">Programs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1 hover:text-red-600 dark:hover:text-red-300 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<!-- Contextual FAB (Only for Home Screen) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+
+
+
+
+</body></html>

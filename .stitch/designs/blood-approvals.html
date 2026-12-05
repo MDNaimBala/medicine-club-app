@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blood Entry Approval</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#600009",
+                        "surface-container-low": "#fff0ef",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fff8f7",
+                        "surface-container-high": "#ffe2de",
+                        "inverse-surface": "#3e2c2a",
+                        "on-tertiary-fixed": "#001e2f",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#410004",
+                        "outline": "#8f706c",
+                        "inverse-on-surface": "#ffedea",
+                        "on-secondary-fixed-variant": "#910816",
+                        "surface-container-highest": "#f9dcd9",
+                        "outline-variant": "#e4beba",
+                        "tertiary-container": "#006e9d",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdad6",
+                        "inverse-primary": "#ffb4ac",
+                        "tertiary": "#00557a",
+                        "surface-variant": "#f9dcd9",
+                        "on-primary-fixed-variant": "#93000e",
+                        "secondary": "#b3272a",
+                        "tertiary-fixed": "#c8e6ff",
+                        "on-primary-fixed": "#410003",
+                        "on-surface": "#271816",
+                        "surface": "#fff8f7",
+                        "secondary-fixed-dim": "#ffb3ae",
+                        "surface-dim": "#f0d4d0",
+                        "on-surface-variant": "#5b403d",
+                        "secondary-container": "#fc5d59",
+                        "on-primary-container": "#ffe0dd",
+                        "primary-container": "#c62828",
+                        "on-tertiary-container": "#d1eaff",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-background": "#271816",
+                        "primary": "#a20513",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "surface-tint": "#b91d20",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "error": "#ba1a1a",
+                        "background": "#fff8f7",
+                        "tertiary-fixed-dim": "#88ceff",
+                        "secondary-fixed": "#ffdad7",
+                        "surface-container": "#ffe9e6",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "container-margin": "20px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-bold": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-[80px]">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex items-center w-full px-container-margin py-sm docked full-width top-0 sticky z-40">
+<button aria-label="Go back" class="mr-sm p-sm rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary flex-1">Pending Approvals</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-container-margin py-lg space-y-lg">
+<!-- Filter/Summary Snippet (Optional but adds to clinical feel) -->
+<div class="flex items-center justify-between">
+<p class="font-body-md text-on-surface-variant">2 requests require your attention.</p>
+<button class="flex items-center text-primary font-label-bold">
+<span class="material-symbols-outlined mr-xs text-[16px]" data-icon="filter_list">filter_list</span>
+                FILTER
+            </button>
+</div>
+<!-- Request Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl p-md shadow-md shadow-[rgba(33,33,33,0.05)] border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-between items-start border-b border-outline-variant/50 pb-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Alice Smith</h2>
+<p class="font-label-sm text-on-surface-variant">Entry #4452</p>
+</div>
+<!-- Blood Group Badge -->
+<div class="bg-primary-container/10 text-primary-container px-sm py-xs rounded-lg font-headline-md text-headline-md border border-primary-container/20">
+                    O+
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<span class="font-label-sm text-on-surface-variant block mb-xs">Donation Type</span>
+<span class="font-body-md text-on-surface block">Direct Donation</span>
+</div>
+<div>
+<span class="font-label-sm text-on-surface-variant block mb-xs">Submitted By</span>
+<span class="font-body-md text-on-surface block">John Doe</span>
+</div>
+</div>
+<div class="flex gap-md pt-sm mt-xs">
+<button class="flex-1 bg-surface-container-highest text-error font-body-lg font-medium py-sm rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined mr-sm" data-icon="close">close</span>
+                    Reject
+                </button>
+<button class="flex-1 bg-tertiary-container text-on-tertiary font-body-lg font-medium py-sm rounded-lg flex items-center justify-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined mr-sm" data-icon="check">check</span>
+                    Approve
+                </button>
+</div>
+</article>
+<!-- Request Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl p-md shadow-md shadow-[rgba(33,33,33,0.05)] border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-between items-start border-b border-outline-variant/50 pb-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Robert Chen</h2>
+<p class="font-label-sm text-on-surface-variant">Entry #4453</p>
+</div>
+<!-- Blood Group Badge -->
+<div class="bg-primary-container/10 text-primary-container px-sm py-xs rounded-lg font-headline-md text-headline-md border border-primary-container/20">
+                    A-
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<span class="font-label-sm text-on-surface-variant block mb-xs">Donation Type</span>
+<span class="font-body-md text-on-surface block">Replacement</span>
+</div>
+<div>
+<span class="font-label-sm text-on-surface-variant block mb-xs">Submitted By</span>
+<span class="font-body-md text-on-surface block">Sarah Jenkins</span>
+</div>
+</div>
+<div class="flex gap-md pt-sm mt-xs">
+<button class="flex-1 bg-surface-container-highest text-error font-body-lg font-medium py-sm rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined mr-sm" data-icon="close">close</span>
+                    Reject
+                </button>
+<button class="flex-1 bg-tertiary-container text-on-tertiary font-body-lg font-medium py-sm rounded-lg flex items-center justify-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined mr-sm" data-icon="check">check</span>
+                    Approve
+                </button>
+</div>
+</article>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Bottom Navigation" class="bg-surface fixed bottom-0 w-full z-50 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-sm md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Active Tab: Requests -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 opacity-80 transition-opacity scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="pending_actions" data-weight="fill" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+<span class="font-label-sm text-label-sm">Requests</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="biomedical_extraction">upload</span>
+<span class="font-label-sm text-label-sm">Records</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-xs" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Request Blood</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#88ceff",
+                      "surface-bright": "#fff8f7",
+                      "surface-container-highest": "#f9dcd9",
+                      "on-tertiary-container": "#d1eaff",
+                      "tertiary-fixed": "#c8e6ff",
+                      "on-secondary-fixed": "#410004",
+                      "on-tertiary-fixed-variant": "#004c6e",
+                      "surface-tint": "#b91d20",
+                      "on-surface-variant": "#5b403d",
+                      "tertiary-container": "#006e9d",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#f9dcd9",
+                      "on-secondary-container": "#600009",
+                      "surface": "#fff8f7",
+                      "on-background": "#271816",
+                      "primary-fixed": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "on-surface": "#271816",
+                      "on-tertiary-fixed": "#001e2f",
+                      "primary": "#a20513",
+                      "secondary": "#b3272a",
+                      "primary-container": "#c62828",
+                      "outline": "#8f706c",
+                      "surface-container-high": "#ffe2de",
+                      "inverse-primary": "#ffb4ac",
+                      "secondary-fixed-dim": "#ffb3ae",
+                      "primary-fixed-dim": "#ffb4ac",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#910816",
+                      "secondary-container": "#fc5d59",
+                      "surface-container-low": "#fff0ef",
+                      "on-primary-fixed-variant": "#93000e",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#e4beba",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#ffdad7",
+                      "inverse-on-surface": "#ffedea",
+                      "tertiary": "#00557a",
+                      "on-primary-fixed": "#410003",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#ffe0dd",
+                      "inverse-surface": "#3e2c2a",
+                      "background": "#fff8f7",
+                      "surface-dim": "#f0d4d0",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#ffe9e6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "base": "4px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "container-margin": "20px"
+              },
+              "fontFamily": {
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-bold": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-slate-900 text-red-800 dark:text-red-500 font-inter text-lg font-bold tracking-tight text-xl font-black text-red-700 dark:text-red-500 docked full-width top-0 sticky border-b border-slate-100 dark:border-slate-800 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 active:opacity-70 transition-opacity flex justify-between items-center px-4 h-16 w-full z-40">
+<button class="material-symbols-outlined text-slate-600 dark:text-slate-400">arrow_back</button>
+<span class="text-on-surface">Request Blood</span>
+<button class="material-symbols-outlined text-slate-600 dark:text-slate-400 invisible">notifications</button>
+</header>
+<main class="p-container-margin max-w-md mx-auto">
+<form class="space-y-lg">
+<!-- Blood Group -->
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Blood Group</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">bloodtype</span>
+<select class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors appearance-none font-body-md text-body-md text-on-surface">
+<option disabled="" selected="" value="">Select Blood Group</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+</select>
+</div>
+</div>
+<!-- Location -->
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface" placeholder="Hospital or Area Name" type="text">
+</div>
+</div>
+<!-- Phone Number -->
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Contact Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">phone</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+</div>
+<!-- Case Type -->
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Case Type</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">medical_information</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface" placeholder="e.g., Thalassemia, Delivery, Surgery" type="text">
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Medical Background (Optional)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">clinical_notes</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface" placeholder="Medical student, Doctor, etc." type="text">
+</div>
+</div><div class="space-y-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant block">Additional Details (Optional)</label>
+<textarea class="w-full p-4 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface resize-none" placeholder="Any specific requirements or patient details..." rows="4"></textarea>
+</div>
+<div class="pt-md">
+<button class="w-full bg-primary-container text-on-primary py-4 rounded-xl font-label-bold text-label-bold uppercase tracking-wider flex items-center justify-center gap-sm hover:bg-primary active:scale-95 transition-all shadow-[0_4px_12px_rgba(33,33,33,0.05)]" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                    Submit Request
+                </button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar is intentionally suppressed as per logical hierarchy (transactional screen) -->
+
+
+
+
+</body></html>
