@@ -134,7 +134,7 @@ export const MEMBER_PROFILE: MemberProfile = {
   eligibility: 'Stable',
   pendingApprovalsCount: INITIAL_PENDING_APPROVALS.length,
   avatarUrl:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAC6sh1VmgURav5YAH-gKsRZqZHfBznoigYh60HzueQ9DdfNtzLSnK6yulr2ER5qO6GmI6Z34proBIWojn6cXirpVXnV3XYKh_SXyFBraHHmVnPjjCBonaSTayykSOxvXzKti8dFYlrEUKMtBFh8fbcTDAr0F7cAdi-5pR8PbO5bijwg7A9TwWeFLGTYb366PHVSLB24S9A0ruDZbSeoQiAtosHFFir9w7uxqljrS4AzHv7DlD1TMPv',
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23E4E6EB'/%3E%3Ccircle cx='64' cy='46' r='24' fill='%238A8D91'/%3E%3Cpath d='M20 120c0-24.3 19.7-40 44-40s44 15.7 44 40' fill='%238A8D91'/%3E%3C/svg%3E",
 };
 
 export const APP_CONFIG = {

@@ -38,9 +38,14 @@ const loadStoredProfile = (): MemberProfile => {
       localStorage.removeItem(STORAGE_KEY);
       return MEMBER_PROFILE;
     }
+    const avatarUrl =
+      parsed.avatarUrl && !parsed.avatarUrl.includes('googleusercontent.com')
+        ? parsed.avatarUrl
+        : MEMBER_PROFILE.avatarUrl;
     return {
       ...MEMBER_PROFILE,
       ...parsed,
+      avatarUrl,
       pendingApprovalsCount: MEMBER_PROFILE.pendingApprovalsCount,
     };
   } catch {
