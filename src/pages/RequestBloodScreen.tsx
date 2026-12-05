@@ -113,7 +113,7 @@ export const RequestBloodScreen: React.FC<RequestBloodScreenProps> = ({
                   required
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="Hospital or Area Name"
+                  placeholder="e.g. SBMC Hospital, Barishal"
                   className="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant dark:border-outline bg-surface dark:bg-surface-dim/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface dark:text-inverse-on-surface"
                 />
               </div>
@@ -137,7 +137,7 @@ export const RequestBloodScreen: React.FC<RequestBloodScreenProps> = ({
                   required
                   value={contactNumber}
                   onChange={(e) => setContactNumber(e.target.value)}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+880 1711-000000"
                   className="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant dark:border-outline bg-surface dark:bg-surface-dim/20 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface dark:text-inverse-on-surface"
                 />
               </div>

@@ -96,7 +96,7 @@ export const AddBloodScreen: React.FC<AddBloodScreenProps> = ({
                     required
                     value={donorName}
                     onChange={(e) => setDonorName(e.target.value)}
-                    placeholder="John Doe"
+                    placeholder="e.g. Tariq Hassan"
                     className="w-full pl-11 pr-4 py-3 bg-surface-container-lowest dark:bg-surface-dim/20 border border-outline-variant dark:border-outline rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md text-body-md outline-none text-on-surface dark:text-inverse-on-surface"
                   />
                 </div>
@@ -119,7 +119,7 @@ export const AddBloodScreen: React.FC<AddBloodScreenProps> = ({
                     type="tel"
                     value={donorPhone}
                     onChange={(e) => setDonorPhone(e.target.value)}
-                    placeholder="+1 234 567 890"
+                    placeholder="+880 1711-000000"
                     className="w-full pl-11 pr-4 py-3 bg-surface-container-lowest dark:bg-surface-dim/20 border border-outline-variant dark:border-outline rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md text-body-md outline-none text-on-surface dark:text-inverse-on-surface"
                   />
                 </div>

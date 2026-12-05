@@ -10,7 +10,22 @@ import {
   EMERGENCY_ALERT,
   BLOOD_INVENTORY,
 } from '../data/mockData';
-import { BloodInventoryItem } from '../types';
+import { BloodInventoryItem, EmergencyAlert } from '../types';
+import { EMERGENCY_STORAGE_KEY } from '../hooks/useRequestBloodForm';
+
+const getActiveEmergencyAlert = (): EmergencyAlert => {
+  try {
+    const raw = localStorage.getItem(EMERGENCY_STORAGE_KEY);
+    if (!raw) return EMERGENCY_ALERT;
+    const parsed = JSON.parse(raw) as Partial<EmergencyAlert>;
+    if (parsed.contactPhone && parsed.message) {
+      return { ...EMERGENCY_ALERT, ...parsed };
+    }
+    return EMERGENCY_ALERT;
+  } catch {
+    return EMERGENCY_ALERT;
+  }
+};
 
 export interface HomeScreenProps {
   readonly className?: string;
@@ -18,13 +33,10 @@ export interface HomeScreenProps {
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ className = '' }) => {
   const navigate = useNavigate();
+  const activeAlert = getActiveEmergencyAlert();
 
   const handleBloodCardClick = (item: BloodInventoryItem) => {
     navigate(`/blood?group=${encodeURIComponent(item.group)}`);
-  };
-
-  const handleEmergencyRespond = () => {
-    navigate('/blood/request');
   };
 
   return (
@@ -64,10 +76,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ className = '' }) => {
 
         {/* Emergency Highlight Banner */}
         <section className="px-container-margin py-md">
-          <EmergencyBanner
-            alert={EMERGENCY_ALERT}
-            onRespond={handleEmergencyRespond}
-          />
+          <EmergencyBanner alert={activeAlert} />
         </section>
 
         {/* Blood Summary Inventory Grid */}

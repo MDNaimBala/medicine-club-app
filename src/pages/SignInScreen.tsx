@@ -70,7 +70,7 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ className = '' }) =>
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
+                placeholder="name@gmail.com"
                 required
                 className="w-full h-14 pl-12 pr-4 bg-surface-container-lowest dark:bg-surface-dim/40 border border-outline-variant dark:border-outline rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md placeholder:text-outline/50 text-on-surface dark:text-inverse-on-surface"
               />

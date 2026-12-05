@@ -12,6 +12,8 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({
   onRespond,
   className = '',
 }) => {
+  const telHref = `tel:${alert.contactPhone.replace(/[^+\d]/g, '')}`;
+
   return (
     <div
       className={`bg-primary-container dark:bg-primary rounded-xl p-md shadow-xl flex items-center gap-4 text-on-primary-container dark:text-on-primary relative overflow-hidden ${className}`}
@@ -29,17 +31,18 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({
           {alert.title}
         </h3>
         <p className="text-body-md text-white/90 mb-3">{alert.message}</p>
-        <button
-          type="button"
+        <a
+          href={telHref}
           onClick={onRespond}
-          className="bg-surface-container-lowest text-primary dark:text-primary font-label-bold text-label-bold px-lg py-sm rounded-lg active:scale-95 hover:bg-surface-bright transition-all shadow-sm"
+          aria-label={`Call ${alert.contactPhone} to respond`}
+          className="inline-flex items-center gap-1.5 bg-surface-container-lowest text-primary dark:text-primary font-label-bold text-label-bold px-lg py-sm rounded-lg active:scale-95 hover:bg-surface-bright transition-all shadow-sm"
         >
-          {alert.actionLabel}
-        </button>
+          <span className="material-symbols-outlined text-base">call</span>
+          <span>{alert.actionLabel}</span>
+        </a>
       </div>
     </div>
   );
 };
 
 export default EmergencyBanner;
-

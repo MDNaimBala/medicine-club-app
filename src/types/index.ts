@@ -47,6 +47,7 @@ export interface EmergencyAlert {
   readonly message: string;
   readonly bloodType: string;
   readonly hospital: string;
+  readonly contactPhone: string;
   readonly actionLabel: string;
 }
 

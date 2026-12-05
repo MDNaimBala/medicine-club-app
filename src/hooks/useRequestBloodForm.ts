@@ -1,5 +1,8 @@
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { EmergencyAlert } from '../types';
+
+export const EMERGENCY_STORAGE_KEY = 'mc_emergency_alert_v1';
 
 export interface UseRequestBloodFormReturn {
   readonly bloodGroup: string;
@@ -32,6 +35,22 @@ export const useRequestBloodForm = (): UseRequestBloodFormReturn => {
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!bloodGroup || !location || !contactNumber || !caseType) return;
+
+      const newAlert: EmergencyAlert = {
+        title: 'Urgent Blood Needed',
+        message: `${bloodGroup} required at ${location} (${caseType}).`,
+        bloodType: bloodGroup,
+        hospital: location,
+        contactPhone: contactNumber,
+        actionLabel: 'Respond',
+      };
+
+      try {
+        localStorage.setItem(EMERGENCY_STORAGE_KEY, JSON.stringify(newAlert));
+      } catch {
+        // Ignore storage errors
+      }
+
       setIsSubmitted(true);
       setTimeout(() => {
         navigate('/');

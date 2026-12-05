@@ -3,15 +3,15 @@ import { useSearchParams } from 'react-router-dom';
 import { INITIAL_BLOOD_STOCK } from '../data/mockData';
 import { BloodGroupStock } from '../types';
 
-export type InventoryFilterMode = 'bloodGroup' | 'date' | 'availability';
-
 export interface UseBloodInventoryReturn {
   readonly searchQuery: string;
   readonly setSearchQuery: (q: string) => void;
   readonly selectedGroup: string;
   readonly setSelectedGroup: (group: string) => void;
-  readonly activeFilter: InventoryFilterMode;
-  readonly setActiveFilter: (mode: InventoryFilterMode) => void;
+  readonly sortByDate: boolean;
+  readonly toggleSortByDate: () => void;
+  readonly onlyAvailable: boolean;
+  readonly toggleOnlyAvailable: () => void;
   readonly isRestricted: boolean;
   readonly toggleRestricted: () => void;
   readonly filteredStocks: readonly BloodGroupStock[];
@@ -19,21 +19,33 @@ export interface UseBloodInventoryReturn {
   readonly handleDeleteUnit: (group: string, unitId: string) => void;
 }
 
-export const useBloodInventory = (defaultRestricted = false): UseBloodInventoryReturn => {
+export const useBloodInventory = (
+  defaultRestricted = false
+): UseBloodInventoryReturn => {
   const [searchParams] = useSearchParams();
   const initialRestricted =
     defaultRestricted || searchParams.get('restricted') === 'true';
 
-  const [stocks, setStocks] = useState<readonly BloodGroupStock[]>(INITIAL_BLOOD_STOCK);
+  const [stocks, setStocks] =
+    useState<readonly BloodGroupStock[]>(INITIAL_BLOOD_STOCK);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<string>(
     searchParams.get('group') || 'All'
   );
-  const [activeFilter, setActiveFilter] = useState<InventoryFilterMode>('bloodGroup');
+  const [sortByDate, setSortByDate] = useState<boolean>(true);
+  const [onlyAvailable, setOnlyAvailable] = useState<boolean>(false);
   const [isRestricted, setIsRestricted] = useState<boolean>(initialRestricted);
 
   const toggleRestricted = useCallback(() => {
     setIsRestricted((prev) => !prev);
+  }, []);
+
+  const toggleSortByDate = useCallback(() => {
+    setSortByDate((prev) => !prev);
+  }, []);
+
+  const toggleOnlyAvailable = useCallback(() => {
+    setOnlyAvailable((prev) => !prev);
   }, []);
 
   const handleDeleteUnit = useCallback((group: string, unitId: string) => {
@@ -43,7 +55,7 @@ export const useBloodInventory = (defaultRestricted = false): UseBloodInventoryR
         const updatedUnits = stock.units.filter((u) => u.id !== unitId);
         return {
           ...stock,
-          totalUnits: Math.max(0, stock.totalUnits - 1),
+          totalUnits: updatedUnits.length,
           units: updatedUnits,
         };
       })
@@ -53,13 +65,17 @@ export const useBloodInventory = (defaultRestricted = false): UseBloodInventoryR
   const filteredStocks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return stocks
-      .filter((stock) => selectedGroup === 'All' || stock.group === selectedGroup)
+    const mapped = stocks
+      .filter(
+        (stock) => selectedGroup === 'All' || stock.group === selectedGroup
+      )
       .map((stock) => {
-        let units = stock.units;
-        if (activeFilter === 'availability') {
+        let units = [...stock.units];
+
+        if (onlyAvailable) {
           units = units.filter((u) => u.status === 'ACTIVE');
         }
+
         if (query) {
           const groupMatches = stock.group.toLowerCase().includes(query);
           if (!groupMatches) {
@@ -70,15 +86,35 @@ export const useBloodInventory = (defaultRestricted = false): UseBloodInventoryR
             );
           }
         }
-        return { ...stock, units };
+
+        if (sortByDate) {
+          units.sort((a, b) => a.ageDays - b.ageDays);
+        }
+
+        return {
+          ...stock,
+          totalUnits: units.length,
+          units,
+        };
       })
       .filter((stock) => {
+        if (onlyAvailable && stock.units.length === 0) return false;
         if (!query) return true;
         return (
           stock.group.toLowerCase().includes(query) || stock.units.length > 0
         );
       });
-  }, [stocks, selectedGroup, activeFilter, searchQuery]);
+
+    if (sortByDate) {
+      return [...mapped].sort((a, b) => {
+        const aMin = a.units.length > 0 ? Math.min(...a.units.map((u) => u.ageDays)) : Number.MAX_SAFE_INTEGER;
+        const bMin = b.units.length > 0 ? Math.min(...b.units.map((u) => u.ageDays)) : Number.MAX_SAFE_INTEGER;
+        return aMin - bMin;
+      });
+    }
+
+    return mapped;
+  }, [stocks, selectedGroup, onlyAvailable, sortByDate, searchQuery]);
 
   const totalResultsCount = useMemo(
     () => filteredStocks.reduce((acc, s) => acc + s.totalUnits, 0),
@@ -90,8 +126,10 @@ export const useBloodInventory = (defaultRestricted = false): UseBloodInventoryR
     setSearchQuery,
     selectedGroup,
     setSelectedGroup,
-    activeFilter,
-    setActiveFilter,
+    sortByDate,
+    toggleSortByDate,
+    onlyAvailable,
+    toggleOnlyAvailable,
     isRestricted,
     toggleRestricted,
     filteredStocks,

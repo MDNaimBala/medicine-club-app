@@ -1,8 +1,10 @@
+// @refresh reset
 import { useState, useCallback, useEffect } from 'react';
 import { MEMBER_PROFILE } from '../data/mockData';
 import { MemberProfile } from '../types';
 
-const STORAGE_KEY = 'mc_member_profile_v1';
+const STORAGE_KEY = 'mc_member_profile_v3';
+const LEGACY_KEYS = ['mc_member_profile_v1', 'mc_member_profile_v2'];
 
 export const ELIGIBILITY_OPTIONS: readonly string[] = [
   'Stable',
@@ -26,11 +28,17 @@ export interface UseProfileReturn {
 
 const loadStoredProfile = (): MemberProfile => {
   try {
+    LEGACY_KEYS.forEach((key) => localStorage.removeItem(key));
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return MEMBER_PROFILE;
+    const parsed = JSON.parse(raw) as Partial<MemberProfile>;
+    if (parsed.fullName === 'John Doe' || parsed.email === 'john.doe@example.com') {
+      localStorage.removeItem(STORAGE_KEY);
+      return MEMBER_PROFILE;
+    }
     return {
       ...MEMBER_PROFILE,
-      ...JSON.parse(raw),
+      ...parsed,
       pendingApprovalsCount: MEMBER_PROFILE.pendingApprovalsCount,
     };
   } catch {
@@ -46,6 +54,10 @@ export const useProfile = (): UseProfileReturn => {
 
   useEffect(() => {
     try {
+      if (profile.fullName === 'John Doe' || profile.email === 'john.doe@example.com') {
+        setProfile(MEMBER_PROFILE);
+        return;
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
     } catch {
       // Ignore storage quota errors

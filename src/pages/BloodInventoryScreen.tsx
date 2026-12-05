@@ -2,23 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { BottomNavBar } from '../components/BottomNavBar';
 import { BloodStockAccordion } from '../components/BloodStockAccordion';
-import { useBloodInventory, InventoryFilterMode } from '../hooks/useBloodInventory';
+import { useBloodInventory } from '../hooks/useBloodInventory';
 import { BLOOD_GROUPS } from '../data/mockData';
 
 export interface BloodInventoryScreenProps {
   readonly defaultRestricted?: boolean;
   readonly className?: string;
 }
-
-const FILTER_OPTIONS: readonly {
-  readonly id: InventoryFilterMode;
-  readonly label: string;
-  readonly icon: string;
-}[] = [
-  { id: 'bloodGroup', label: 'Blood Group', icon: 'bloodtype' },
-  { id: 'date', label: 'Date', icon: 'calendar_today' },
-  { id: 'availability', label: 'Availability', icon: 'check_circle' },
-];
 
 export const BloodInventoryScreen: React.FC<BloodInventoryScreenProps> = ({
   defaultRestricted = false,
@@ -29,8 +19,10 @@ export const BloodInventoryScreen: React.FC<BloodInventoryScreenProps> = ({
     setSearchQuery,
     selectedGroup,
     setSelectedGroup,
-    activeFilter,
-    setActiveFilter,
+    sortByDate,
+    toggleSortByDate,
+    onlyAvailable,
+    toggleOnlyAvailable,
     isRestricted,
     toggleRestricted,
     filteredStocks,
@@ -77,6 +69,7 @@ export const BloodInventoryScreen: React.FC<BloodInventoryScreenProps> = ({
           </h1>
           {headerActions}
         </div>
+
         {/* Search & Filter Section */}
         <section className="space-y-md">
           <div className="relative group">
@@ -92,32 +85,45 @@ export const BloodInventoryScreen: React.FC<BloodInventoryScreenProps> = ({
             />
           </div>
 
-          {/* Filter Chips (Upper Row) */}
+          {/* Sort & Availability Chips (Date & Availability only) */}
           <div className="flex gap-sm overflow-x-auto pb-1">
-            {FILTER_OPTIONS.map((opt) => {
-              const isSelected = activeFilter === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setActiveFilter(opt.id)}
-                  className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-label-sm whitespace-nowrap transition-colors border ${
-                    isSelected
-                      ? 'bg-primary dark:bg-primary-container text-on-primary shadow-sm border-primary'
-                      : 'bg-surface-container-lowest dark:bg-inverse-surface border-outline-variant/40 dark:border-outline text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-outline/20'
-                  }`}
-                >
-                  <span
-                    className={`material-symbols-outlined text-lg ${
-                      isSelected ? 'fill' : ''
-                    }`}
-                  >
-                    {opt.icon}
-                  </span>
-                  {opt.label}
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              onClick={toggleSortByDate}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-label-sm whitespace-nowrap transition-colors border ${
+                sortByDate
+                  ? 'bg-primary dark:bg-primary-container text-on-primary shadow-sm border-primary'
+                  : 'bg-surface-container-lowest dark:bg-inverse-surface border-outline-variant/40 dark:border-outline text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-outline/20'
+              }`}
+            >
+              <span
+                className={`material-symbols-outlined text-lg ${
+                  sortByDate ? 'fill' : ''
+                }`}
+              >
+                calendar_today
+              </span>
+              Date (Latest)
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleOnlyAvailable}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-label-sm whitespace-nowrap transition-colors border ${
+                onlyAvailable
+                  ? 'bg-primary dark:bg-primary-container text-on-primary shadow-sm border-primary'
+                  : 'bg-surface-container-lowest dark:bg-inverse-surface border-outline-variant/40 dark:border-outline text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-outline/20'
+              }`}
+            >
+              <span
+                className={`material-symbols-outlined text-lg ${
+                  onlyAvailable ? 'fill' : ''
+                }`}
+              >
+                check_circle
+              </span>
+              Availability
+            </button>
           </div>
 
           {/* Blood Group Chips (Lower Row) */}
@@ -174,12 +180,12 @@ export const BloodInventoryScreen: React.FC<BloodInventoryScreenProps> = ({
         </section>
       </main>
 
-      {/* FAB for Add Blood */}
-      <div className="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-[430px] pointer-events-none z-30 flex justify-end px-6">
+      {/* Circular FAB for Add Blood (matches Home Dashboard) */}
+      <div className="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-[430px] pointer-events-none z-40 flex justify-end px-6">
         <Link
           to="/blood/add"
           aria-label="Add blood entry"
-          className="pointer-events-auto w-14 h-14 bg-primary dark:bg-primary-container text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+          className="pointer-events-auto w-14 h-14 bg-primary dark:bg-primary-container text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-90 hover:brightness-110 transition-transform"
         >
           <span className="material-symbols-outlined text-3xl">add</span>
         </Link>
