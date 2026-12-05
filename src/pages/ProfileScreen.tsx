@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BottomNavBar } from '../components/BottomNavBar';
 import { BLOOD_GROUPS } from '../data/mockData';
-import { useProfile, ELIGIBILITY_OPTIONS } from '../hooks/useProfile';
+import { useProfile } from '../hooks/useProfile';
+import { useBloodData } from '../context/BloodDataContext';
 
 export interface ProfileScreenProps {
   readonly className?: string;
@@ -12,15 +13,23 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   className = '',
 }) => {
   const navigate = useNavigate();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const { approvals, isAdminAuthenticated } = useBloodData();
   const {
     profile,
     editingPersonal,
-    editingMedical,
     savedMessage,
     toggleEditPersonal,
-    toggleEditMedical,
     updateField,
+    handleAvatarChange,
   } = useProfile();
+
+  const onFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleAvatarChange(file);
+    }
+  };
 
   const logoutAction = (
     <button
@@ -57,13 +66,29 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
         )}
 
-        {/* Profile Header Section */}
+        {/* Profile Header Section with Local-Only Gallery Photo Picker */}
         <section className="flex flex-col items-center text-center">
           <div className="relative w-24 h-24 rounded-full mb-md">
             <img
               src={profile.avatarUrl}
               alt={`${profile.fullName} portrait`}
               className="w-full h-full object-cover rounded-full shadow-md border-2 border-surface-container-lowest dark:border-outline"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Choose profile photo from gallery"
+              title="Saved locally in your browser"
+              className="absolute -bottom-1 -left-1 w-8 h-8 rounded-full bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim border border-outline-variant dark:border-outline shadow-sm flex items-center justify-center hover:bg-surface-container active:scale-95 transition-all"
+            >
+              <span className="material-symbols-outlined text-base">photo_camera</span>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={onFileSelected}
+              className="hidden"
             />
             <div className="absolute -bottom-2 -right-2 bg-primary-container dark:bg-primary text-on-primary font-label-bold text-label-bold px-2 py-1 rounded-full border-2 border-surface-container-lowest dark:border-inverse-surface shadow-sm">
               {profile.bloodGroup}
@@ -108,7 +133,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </div>
                 <div className="flex items-center gap-xs">
                   <span className="bg-primary-container dark:bg-primary text-on-primary font-label-bold text-label-bold px-2 py-0.5 rounded-full">
-                    {profile.pendingApprovalsCount} Pending
+                    {approvals.length} Pending
                   </span>
                   <span className="material-symbols-outlined text-on-surface-variant dark:text-outline-variant group-hover:translate-x-1 transition-transform">
                     chevron_right
@@ -119,7 +144,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </ul>
         </section>
 
-        {/* Personal Information Card */}
+        {/* Personal Information Card (includes Club Role & Blood Group) */}
         <section className="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl p-md shadow-sm border border-outline-variant/30 dark:border-outline">
           <div className="flex items-center gap-sm mb-md pb-xs border-b border-outline-variant/40 dark:border-outline/40">
             <span className="material-symbols-outlined text-primary-container dark:text-primary-fixed-dim">
@@ -160,91 +185,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </span>
               )}
             </li>
-            <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
-              <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
-                Email
-              </span>
-              {editingPersonal ? (
-                <input
-                  type="email"
-                  aria-label="Email"
-                  value={profile.email}
-                  onChange={(e) => updateField('email', e.target.value)}
-                  className={inputClass}
-                />
-              ) : (
-                <span className="font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
-                  {profile.email}
-                </span>
-              )}
-            </li>
-            <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
-              <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
-                Phone
-              </span>
-              {editingPersonal ? (
-                <input
-                  type="tel"
-                  aria-label="Phone"
-                  value={profile.phone}
-                  onChange={(e) => updateField('phone', e.target.value)}
-                  className={inputClass}
-                />
-              ) : (
-                <span className="font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
-                  {profile.phone}
-                </span>
-              )}
-            </li>
-            <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
-              <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
-                Date of Birth
-              </span>
-              {editingPersonal ? (
-                <input
-                  type="text"
-                  aria-label="Date of Birth"
-                  value={profile.dateOfBirth}
-                  onChange={(e) => updateField('dateOfBirth', e.target.value)}
-                  className={inputClass}
-                />
-              ) : (
-                <span className="font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
-                  {profile.dateOfBirth}
-                </span>
-              )}
-            </li>
-          </ul>
-        </section>
 
-        {/* Medical Details Card */}
-        <section className="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl p-md shadow-sm border border-outline-variant/30 dark:border-outline">
-          <div className="flex items-center gap-sm mb-md pb-xs border-b border-outline-variant/40 dark:border-outline/40">
-            <span className="material-symbols-outlined text-primary-container dark:text-primary-fixed-dim">
-              medical_information
-            </span>
-            <h3 className="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface font-semibold">
-              Medical Details
-            </h3>
-            <button
-              type="button"
-              onClick={toggleEditMedical}
-              className="ml-auto flex items-center gap-xs text-primary-container dark:text-primary-fixed-dim hover:opacity-80 active:scale-95 transition-all"
-            >
-              <span className="material-symbols-outlined text-lg">
-                {editingMedical ? 'check' : 'edit'}
+            <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
+              <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
+                Club Role
               </span>
-              <span className="font-label-bold text-label-bold uppercase tracking-wider">
-                {editingMedical ? 'Save' : 'Edit'}
+              <span className="inline-flex items-center gap-1.5 font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
+                
+                {profile.role}
               </span>
-            </button>
-          </div>
-          <ul className="flex flex-col gap-sm">
-            <li className="flex justify-between items-center py-sm gap-2">
+            </li>
+
+            <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
               <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
                 Blood Group
               </span>
-              {editingMedical ? (
+              {editingPersonal ? (
                 <select
                   aria-label="Blood Group"
                   value={profile.bloodGroup}
@@ -263,47 +219,60 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </span>
               )}
             </li>
+
             <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
               <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
-                Last Donation
+                Email
               </span>
-              {editingMedical ? (
+              {editingPersonal ? (
                 <input
-                  type="text"
-                  aria-label="Last Donation"
-                  value={profile.lastDonation}
-                  onChange={(e) => updateField('lastDonation', e.target.value)}
+                  type="email"
+                  aria-label="Email"
+                  value={profile.email}
+                  onChange={(e) => updateField('email', e.target.value)}
                   className={inputClass}
                 />
               ) : (
                 <span className="font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
-                  {profile.lastDonation}
+                  {profile.email}
                 </span>
               )}
             </li>
+
             <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
               <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
-                Eligibility
+                Phone
               </span>
-              {editingMedical ? (
-                <select
-                  aria-label="Eligibility"
-                  value={profile.eligibility}
-                  onChange={(e) => updateField('eligibility', e.target.value)}
-                  className="font-body-md px-3 py-1 rounded-lg border border-outline-variant dark:border-outline bg-surface dark:bg-surface-dim/20 text-on-surface dark:text-inverse-on-surface focus:ring-2 focus:ring-primary outline-none"
-                >
-                  {ELIGIBILITY_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+              {editingPersonal ? (
+                <input
+                  type="tel"
+                  aria-label="Phone"
+                  value={profile.phone}
+                  onChange={(e) => updateField('phone', e.target.value)}
+                  className={inputClass}
+                />
               ) : (
-                <span className="flex items-center gap-xs font-label-sm text-label-sm font-medium text-tertiary dark:text-tertiary-fixed-dim bg-tertiary-fixed/50 dark:bg-tertiary-container/30 px-2 py-1 rounded-md">
-                  <span className="material-symbols-outlined text-sm">
-                    check_circle
-                  </span>
-                  {profile.eligibility}
+                <span className="font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
+                  {profile.phone}
+                </span>
+              )}
+            </li>
+
+            <li className="flex justify-between items-center py-sm border-t border-outline-variant/40 dark:border-outline/40 gap-2">
+              <span className="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
+                Date of Birth
+              </span>
+              {editingPersonal ? (
+                <input
+                  type="text"
+                  aria-label="Date of Birth"
+                  value={profile.dateOfBirth}
+                  onChange={(e) => updateField('dateOfBirth', e.target.value)}
+                  className={inputClass}
+                />
+              ) : (
+                <span className="font-body-md text-body-md font-medium text-on-surface dark:text-inverse-on-surface">
+                  {profile.dateOfBirth}
                 </span>
               )}
             </li>
@@ -360,7 +329,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </ul>
         </section>
 
-        {/* Admin Panel Button */}
+        {/* Admin Login / Panel Button */}
         <section className="w-full">
           <Link
             to="/admin"
@@ -372,9 +341,23 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   admin_panel_settings
                 </span>
               </div>
-              <span className="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface font-semibold">
-                Admin Panel
-              </span>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2">
+                  <span className="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface font-semibold">
+                    {isAdminAuthenticated ? 'Admin Panel' : 'Admin Login'}
+                  </span>
+                  {isAdminAuthenticated && (
+                    <span className="bg-tertiary-fixed/50 dark:bg-tertiary-container/30 text-tertiary dark:text-tertiary-fixed-dim text-[10px] font-label-bold uppercase px-2 py-0.5 rounded-full">
+                      Unlocked
+                    </span>
+                  )}
+                </div>
+                <span className="text-label-sm text-on-surface-variant dark:text-outline-variant">
+                  {isAdminAuthenticated
+                    ? 'Add club members & donors'
+                    : 'Enter secret code to manage members & donors'}
+                </span>
+              </div>
             </div>
             <span className="material-symbols-outlined text-on-surface-variant dark:text-outline-variant group-hover:translate-x-1 transition-transform">
               chevron_right

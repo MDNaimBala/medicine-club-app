@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { INITIAL_BLOOD_STOCK } from '../data/mockData';
+import { useBloodData } from '../context/BloodDataContext';
 import { BloodGroupStock } from '../types';
 
 export interface UseBloodInventoryReturn {
@@ -23,11 +23,10 @@ export const useBloodInventory = (
   defaultRestricted = false
 ): UseBloodInventoryReturn => {
   const [searchParams] = useSearchParams();
+  const { stocks, deleteBloodUnit } = useBloodData();
   const initialRestricted =
     defaultRestricted || searchParams.get('restricted') === 'true';
 
-  const [stocks, setStocks] =
-    useState<readonly BloodGroupStock[]>(INITIAL_BLOOD_STOCK);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<string>(
     searchParams.get('group') || 'All'
@@ -48,19 +47,12 @@ export const useBloodInventory = (
     setOnlyAvailable((prev) => !prev);
   }, []);
 
-  const handleDeleteUnit = useCallback((group: string, unitId: string) => {
-    setStocks((prev) =>
-      prev.map((stock) => {
-        if (stock.group !== group) return stock;
-        const updatedUnits = stock.units.filter((u) => u.id !== unitId);
-        return {
-          ...stock,
-          totalUnits: updatedUnits.length,
-          units: updatedUnits,
-        };
-      })
-    );
-  }, []);
+  const handleDeleteUnit = useCallback(
+    (group: string, unitId: string) => {
+      deleteBloodUnit(group, unitId);
+    },
+    [deleteBloodUnit]
+  );
 
   const filteredStocks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -107,8 +99,14 @@ export const useBloodInventory = (
 
     if (sortByDate) {
       return [...mapped].sort((a, b) => {
-        const aMin = a.units.length > 0 ? Math.min(...a.units.map((u) => u.ageDays)) : Number.MAX_SAFE_INTEGER;
-        const bMin = b.units.length > 0 ? Math.min(...b.units.map((u) => u.ageDays)) : Number.MAX_SAFE_INTEGER;
+        const aMin =
+          a.units.length > 0
+            ? Math.min(...a.units.map((u) => u.ageDays))
+            : Number.MAX_SAFE_INTEGER;
+        const bMin =
+          b.units.length > 0
+            ? Math.min(...b.units.map((u) => u.ageDays))
+            : Number.MAX_SAFE_INTEGER;
         return aMin - bMin;
       });
     }

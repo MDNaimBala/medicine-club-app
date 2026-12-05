@@ -1,5 +1,35 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useBloodData } from '../context/BloodDataContext';
+import { MEMBER_PROFILE } from '../data/mockData';
+
+const AUTH_DRAFT_KEY = 'mc_signin_draft_v1';
+const PROFILE_STORAGE_KEY = 'mc_member_profile_v3';
+
+interface AuthDraft {
+  readonly email: string;
+  readonly password: string;
+  readonly agreeTerms: boolean;
+  readonly agreePrivacy: boolean;
+}
+
+const loadDraft = (): AuthDraft => {
+  try {
+    const raw = sessionStorage.getItem(AUTH_DRAFT_KEY);
+    if (!raw) {
+      return { email: '', password: '', agreeTerms: false, agreePrivacy: false };
+    }
+    return {
+      email: '',
+      password: '',
+      agreeTerms: false,
+      agreePrivacy: false,
+      ...JSON.parse(raw),
+    };
+  } catch {
+    return { email: '', password: '', agreeTerms: false, agreePrivacy: false };
+  }
+};
 
 export interface UseAuthReturn {
   readonly email: string;
@@ -19,11 +49,25 @@ export interface UseAuthReturn {
 
 export const useAuth = (): UseAuthReturn => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { members } = useBloodData();
+  const initial = loadDraft();
+
+  const [email, setEmail] = useState(initial.email);
+  const [password, setPassword] = useState(initial.password);
   const [showPassword, setShowPassword] = useState(false);
-  const [agreeTerms, setAgreeTerms] = useState(false);
-  const [agreePrivacy, setAgreePrivacy] = useState(false);
+  const [agreeTerms, setAgreeTerms] = useState(initial.agreeTerms);
+  const [agreePrivacy, setAgreePrivacy] = useState(initial.agreePrivacy);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        AUTH_DRAFT_KEY,
+        JSON.stringify({ email, password, agreeTerms, agreePrivacy })
+      );
+    } catch {
+      // Ignore storage errors
+    }
+  }, [email, password, agreeTerms, agreePrivacy]);
 
   const toggleShowPassword = useCallback(() => {
     setShowPassword((prev) => !prev);
@@ -34,14 +78,34 @@ export const useAuth = (): UseAuthReturn => {
   const handleSignIn = useCallback(
     (e?: React.FormEvent) => {
       if (e) e.preventDefault();
-      // Navigates directly to member profile upon signing in
+      try {
+        const matched = members.find(
+          (m) =>
+            m.email.toLowerCase() === email.trim().toLowerCase() &&
+            (!m.password || m.password === password)
+        );
+        if (matched) {
+          localStorage.setItem(
+            PROFILE_STORAGE_KEY,
+            JSON.stringify({
+              ...MEMBER_PROFILE,
+              fullName: matched.name,
+              role: matched.role,
+              email: matched.email,
+              phone: matched.phone || MEMBER_PROFILE.phone,
+            })
+          );
+        }
+        sessionStorage.removeItem(AUTH_DRAFT_KEY);
+      } catch {
+        // Ignore
+      }
       navigate('/profile');
     },
-    [navigate]
+    [members, email, password, navigate]
   );
 
   const handleGuestSignIn = useCallback(() => {
-    // Guest bypass to Home Dashboard
     navigate('/');
   }, [navigate]);
 

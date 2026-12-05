@@ -150,7 +150,7 @@ export const QUICK_ACTIONS: readonly QuickActionItem[] = [
   { id: 'add-blood', label: 'Add Blood', icon: 'add_circle', route: '/blood/add' },
   { id: 'request', label: 'Request', icon: 'bloodtype', route: '/blood/request' },
   { id: 'find-donor', label: 'Find Donor', icon: 'person_search', route: '/donors' },
-  { id: 'create-event', label: 'Create Event', icon: 'event', route: '/programs/create' },
+  { id: 'approvals', label: 'Approvals', icon: 'pending_actions', route: '/blood/approvals' },
 ];
 
 export const EMERGENCY_ALERT: EmergencyAlert = {
@@ -166,7 +166,6 @@ export const NAV_TABS: readonly NavTabItem[] = [
   { id: 'home', label: 'Home', icon: 'home', route: '/' },
   { id: 'blood', label: 'Blood', icon: 'bloodtype', route: '/blood' },
   { id: 'donors', label: 'Donors', icon: 'group', route: '/donors' },
-  { id: 'programs', label: 'Programs', icon: 'event_available', route: '/programs' },
   { id: 'profile', label: 'Profile', icon: 'person', route: '/profile' },
 ];
 

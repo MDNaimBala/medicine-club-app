@@ -6,24 +6,26 @@ import { MemberProfile } from '../types';
 const STORAGE_KEY = 'mc_member_profile_v3';
 const LEGACY_KEYS = ['mc_member_profile_v1', 'mc_member_profile_v2'];
 
-export const ELIGIBILITY_OPTIONS: readonly string[] = [
-  'Stable',
-  'Eligible',
-  'Recovering',
-  'Deferred',
+export const CLUB_ROLES: readonly string[] = [
+  'President',
+  'Vice President',
+  'General Secretary',
+  'Joint Secretary',
+  'Organizing Secretary',
+  'Treasurer',
+  'Member',
 ];
 
 export interface UseProfileReturn {
   readonly profile: MemberProfile;
   readonly editingPersonal: boolean;
-  readonly editingMedical: boolean;
   readonly savedMessage: string | null;
   readonly toggleEditPersonal: () => void;
-  readonly toggleEditMedical: () => void;
   readonly updateField: <K extends keyof MemberProfile>(
     field: K,
     value: MemberProfile[K]
   ) => void;
+  readonly handleAvatarChange: (file: File) => void;
 }
 
 const loadStoredProfile = (): MemberProfile => {
@@ -49,7 +51,6 @@ const loadStoredProfile = (): MemberProfile => {
 export const useProfile = (): UseProfileReturn => {
   const [profile, setProfile] = useState<MemberProfile>(loadStoredProfile);
   const [editingPersonal, setEditingPersonal] = useState(false);
-  const [editingMedical, setEditingMedical] = useState(false);
   const [savedMessage, setSavedMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -64,21 +65,14 @@ export const useProfile = (): UseProfileReturn => {
     }
   }, [profile]);
 
-  const showSavedFeedback = useCallback((section: string) => {
-    setSavedMessage(`${section} updated`);
+  const showSavedFeedback = useCallback((message: string) => {
+    setSavedMessage(message);
     setTimeout(() => setSavedMessage(null), 2000);
   }, []);
 
   const toggleEditPersonal = useCallback(() => {
     setEditingPersonal((prev) => {
-      if (prev) showSavedFeedback('Personal information');
-      return !prev;
-    });
-  }, [showSavedFeedback]);
-
-  const toggleEditMedical = useCallback(() => {
-    setEditingMedical((prev) => {
-      if (prev) showSavedFeedback('Medical details');
+      if (prev) showSavedFeedback('Personal information updated');
       return !prev;
     });
   }, [showSavedFeedback]);
@@ -90,14 +84,28 @@ export const useProfile = (): UseProfileReturn => {
     []
   );
 
+  const handleAvatarChange = useCallback(
+    (file: File) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result;
+        if (typeof result === 'string') {
+          setProfile((prev) => ({ ...prev, avatarUrl: result }));
+          showSavedFeedback('Photo saved locally');
+        }
+      };
+      reader.readAsDataURL(file);
+    },
+    [showSavedFeedback]
+  );
+
   return {
     profile,
     editingPersonal,
-    editingMedical,
     savedMessage,
     toggleEditPersonal,
-    toggleEditMedical,
     updateField,
+    handleAvatarChange,
   };
 };
 

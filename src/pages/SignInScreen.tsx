@@ -9,6 +9,7 @@ export interface SignInScreenProps {
 
 export const SignInScreen: React.FC<SignInScreenProps> = ({ className = '' }) => {
   const [searchParams] = useSearchParams();
+  const isAdminLogin = searchParams.get('admin') === 'true';
   const {
     email,
     setEmail,
@@ -48,6 +49,11 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ className = '' }) =>
           <h1 className="text-primary dark:text-primary-fixed-dim font-headline-lg font-bold tracking-tight">
             {APP_CONFIG.appName}
           </h1>
+          {isAdminLogin && (
+            <span className="mt-2 px-3 py-1 rounded-full bg-primary-fixed dark:bg-primary-container/40 text-primary dark:text-primary-fixed-dim font-label-bold text-label-bold uppercase tracking-wider">
+              Admin Login
+            </span>
+          )}
         </div>
 
         {/* Credentials Form */}
@@ -195,13 +201,6 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({ className = '' }) =>
           </p>
         </div>
       </main>
-
-      {/* Decorative Brand Watermark */}
-      <div className="fixed top-0 right-0 p-lg hidden lg:block opacity-10 pointer-events-none">
-        <span className="material-symbols-outlined text-[200px]">
-          health_and_safety
-        </span>
-      </div>
     </div>
   );
 };

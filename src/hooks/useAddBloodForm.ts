@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { APP_CONFIG } from '../data/mockData';
+import { useBloodData } from '../context/BloodDataContext';
 
 export type DonationType = 'direct' | 'exchange' | 'card';
 
@@ -19,6 +19,7 @@ export interface UseAddBloodFormReturn {
   readonly setDonationType: (val: DonationType) => void;
   readonly submittedBy: string;
   readonly setSubmittedBy: (val: string) => void;
+  readonly lastUsedEntryNumber: string;
   readonly isSubmitted: boolean;
   readonly handleAutoFill: () => void;
   readonly handleSubmit: (e: React.FormEvent) => void;
@@ -27,6 +28,8 @@ export interface UseAddBloodFormReturn {
 
 export const useAddBloodForm = (): UseAddBloodFormReturn => {
   const navigate = useNavigate();
+  const { lastUsedEntryNumber, addPendingBloodEntry } = useBloodData();
+
   const [donorName, setDonorName] = useState('');
   const [donorPhone, setDonorPhone] = useState('');
   const [bloodGroup, setBloodGroup] = useState('');
@@ -37,20 +40,29 @@ export const useAddBloodForm = (): UseAddBloodFormReturn => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleAutoFill = useCallback(() => {
-    const nextNumber = String(Number(APP_CONFIG.lastUsedEntryNumber) + 1);
+    const nextNumber = String(Number(lastUsedEntryNumber) + 1);
     setEntryNumber(nextNumber);
-  }, []);
+  }, [lastUsedEntryNumber]);
 
   const handleSubmit = useCallback(
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!donorName || !bloodGroup || !entryNumber) return;
+
+      addPendingBloodEntry({
+        donorName,
+        bloodGroup,
+        entryNumber,
+        donationType,
+        submittedBy,
+      });
+
       setIsSubmitted(true);
       setTimeout(() => {
-        navigate('/blood');
-      }, 1200);
+        navigate('/blood/approvals');
+      }, 1000);
     },
-    [donorName, bloodGroup, entryNumber, navigate]
+    [donorName, bloodGroup, entryNumber, donationType, submittedBy, addPendingBloodEntry, navigate]
   );
 
   const handleReset = useCallback(() => {
@@ -72,6 +84,7 @@ export const useAddBloodForm = (): UseAddBloodFormReturn => {
     setDonationType,
     submittedBy,
     setSubmittedBy,
+    lastUsedEntryNumber,
     isSubmitted,
     handleAutoFill,
     handleSubmit,

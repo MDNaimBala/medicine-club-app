@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { BottomNavBar } from '../components/BottomNavBar';
 import { DonorCard } from '../components/DonorCard';
 import { useDonors } from '../hooks/useDonors';
@@ -103,17 +102,6 @@ export const DonorListScreen: React.FC<DonorListScreenProps> = ({
           )}
         </div>
       </main>
-
-      {/* FAB for Add Donor */}
-      <div className="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-[430px] pointer-events-none z-40 flex justify-end px-6">
-        <Link
-          to="/donors/add"
-          aria-label="Add new donor"
-          className="pointer-events-auto bg-primary dark:bg-primary-container text-on-primary w-14 h-14 rounded-full flex items-center justify-center shadow-lg active:scale-95 hover:brightness-110 transition-all"
-        >
-          <span className="material-symbols-outlined">person_add</span>
-        </Link>
-      </div>
 
       <BottomNavBar />
     </div>

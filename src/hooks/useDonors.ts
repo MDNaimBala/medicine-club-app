@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { INITIAL_DONORS } from '../data/mockData';
+import { useBloodData } from '../context/BloodDataContext';
 import { DonorProfile } from '../types';
 
 export interface UseDonorsReturn {
@@ -13,6 +13,7 @@ export interface UseDonorsReturn {
 }
 
 export const useDonors = (): UseDonorsReturn => {
+  const { donors } = useBloodData();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGroup, setSelectedGroup] = useState<string>('All Donors');
   const [lastCalledDonor, setLastCalledDonor] = useState<string | null>(null);
@@ -20,7 +21,7 @@ export const useDonors = (): UseDonorsReturn => {
   const filteredDonors = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return INITIAL_DONORS.filter((donor) => {
+    return donors.filter((donor) => {
       const matchesGroup =
         selectedGroup === 'All Donors' || donor.bloodGroup === selectedGroup;
       if (!matchesGroup) return false;
@@ -32,7 +33,7 @@ export const useDonors = (): UseDonorsReturn => {
         donor.bloodLabel.toLowerCase().includes(query)
       );
     });
-  }, [searchQuery, selectedGroup]);
+  }, [donors, searchQuery, selectedGroup]);
 
   const handleCallDonor = useCallback((donor: DonorProfile) => {
     setLastCalledDonor(`Calling ${donor.name} (${donor.phone})`);

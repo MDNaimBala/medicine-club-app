@@ -94,3 +94,25 @@ export interface MemberProfile {
   readonly avatarUrl: string;
 }
 
+export interface ClubMember {
+  readonly id: string;
+  readonly name: string;
+  readonly role: string;
+  readonly email: string;
+  readonly password?: string;
+  readonly phone?: string;
+}
+
+export type ActivityCategory = 'blood' | 'member' | 'donor' | 'request' | 'admin';
+
+export interface ActivityLogEntry {
+  readonly id: string;
+  readonly timestamp: string;
+  readonly actor: string;
+  readonly action: string;
+  readonly details: string;
+  readonly category: ActivityCategory;
+}
+
+
+

@@ -1,8 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useBloodData } from '../context/BloodDataContext';
 import { EmergencyAlert } from '../types';
-
-export const EMERGENCY_STORAGE_KEY = 'mc_emergency_alert_v1';
 
 export interface UseRequestBloodFormReturn {
   readonly bloodGroup: string;
@@ -23,6 +22,8 @@ export interface UseRequestBloodFormReturn {
 
 export const useRequestBloodForm = (): UseRequestBloodFormReturn => {
   const navigate = useNavigate();
+  const { updateEmergencyAlert } = useBloodData();
+
   const [bloodGroup, setBloodGroup] = useState('');
   const [location, setLocation] = useState('');
   const [contactNumber, setContactNumber] = useState('');
@@ -45,18 +46,13 @@ export const useRequestBloodForm = (): UseRequestBloodFormReturn => {
         actionLabel: 'Respond',
       };
 
-      try {
-        localStorage.setItem(EMERGENCY_STORAGE_KEY, JSON.stringify(newAlert));
-      } catch {
-        // Ignore storage errors
-      }
-
+      updateEmergencyAlert(newAlert);
       setIsSubmitted(true);
       setTimeout(() => {
         navigate('/');
-      }, 1200);
+      }, 1000);
     },
-    [bloodGroup, location, contactNumber, caseType, navigate]
+    [bloodGroup, location, contactNumber, caseType, updateEmergencyAlert, navigate]
   );
 
   return {

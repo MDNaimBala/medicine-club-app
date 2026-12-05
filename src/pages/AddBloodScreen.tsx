@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAddBloodForm } from '../hooks/useAddBloodForm';
-import { APP_CONFIG, BLOOD_GROUPS, DONATION_TYPES } from '../data/mockData';
+import { BLOOD_GROUPS, DONATION_TYPES } from '../data/mockData';
 
 export interface AddBloodScreenProps {
   readonly className?: string;
@@ -26,6 +26,7 @@ export const AddBloodScreen: React.FC<AddBloodScreenProps> = ({
     setDonationType,
     submittedBy,
     setSubmittedBy,
+    lastUsedEntryNumber,
     isSubmitted,
     handleAutoFill,
     handleSubmit,
@@ -183,7 +184,7 @@ export const AddBloodScreen: React.FC<AddBloodScreenProps> = ({
                   </div>
                   <div className="flex items-center justify-between px-1">
                     <span className="text-label-sm text-on-surface-variant dark:text-outline-variant opacity-70">
-                      Last used: {APP_CONFIG.lastUsedEntryNumber}
+                      Last used: {lastUsedEntryNumber}
                     </span>
                     <button
                       type="button"
@@ -279,7 +280,7 @@ export const AddBloodScreen: React.FC<AddBloodScreenProps> = ({
                   type="text"
                   value={submittedBy}
                   onChange={(e) => setSubmittedBy(e.target.value)}
-                  placeholder="Staff Name"
+                  placeholder="Your Name"
                   className="w-full pl-11 pr-4 py-3 bg-surface-container-lowest dark:bg-surface-dim/20 border border-outline-variant dark:border-outline rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md text-body-md outline-none text-on-surface dark:text-inverse-on-surface"
                 />
               </div>
